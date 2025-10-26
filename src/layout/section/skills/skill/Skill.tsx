@@ -21,7 +21,6 @@ export const Skill =(props:SkillPropsType)=> {
                     <Icon iconId={props.iconId}/>
 								</IconWrapper>
 
-              
 							 <SkillTitle>{props.title}</SkillTitle>
 							 <SkillText>{props.description}</SkillText>
 						</FlexWrapper>
@@ -40,7 +39,7 @@ padding:62px 20px 40px;
 `;
 
 
-const IconWrapper = styled.div`
+ export const IconWrapper = styled.div`
   position: relative;
 	
 	&::before{
@@ -62,9 +61,7 @@ const IconWrapper = styled.div`
 
 const SkillTitle = styled.h3`
 	margin:70px 0 15px;
-  font-family:'Josefin Sans',sans-serif;
-  font-weight:700;
-	font-size:16px;
+ 
 	letter-spacing:1px;
 	text-transform:uppercase;
 	
@@ -72,8 +69,7 @@ const SkillTitle = styled.h3`
 
 const SkillText = styled.p`
 	text-align:center;
-	font-weight:400;
-	font-size:14px;
-  line-height:1.4;
+	
+  
 `;
 

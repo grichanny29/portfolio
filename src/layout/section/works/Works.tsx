@@ -1,19 +1,22 @@
 import styled from 'styled-components';
 import { SectionTitle } from '../../../components/SectionTitle';
-import { Menu } from '../../../components/menu/Menu';
+import { TabMenu } from './tabmenu/TabMenu';
 import { FlexWrapper } from '../../../components/FlexWrapper';
 import { Work } from './work/Work';
 import socialImg from '../../../assets/images/photo1.jpg';
 import timerImg from '../../../assets/images/photo2.jpg';
+import { Container } from '../../../components/Container';
 
 const worksitems = ['All', 'landing page', 'React', 'spa'];
 
 export const Works = () => {
   return (
+    
     <StyledWorks>
-      <SectionTitle>My Works</SectionTitle>
-      <Menu menuItems={worksitems} />
-      <FlexWrapper justify={'space-around'}>
+      <Container>
+         <SectionTitle>My Works</SectionTitle>
+      <TabMenu menuItems={worksitems} />
+      <FlexWrapper justify={'space-between'} align={'flex-start'}>
         <Work
           title={'Social Network'}
           text={
@@ -29,6 +32,8 @@ export const Works = () => {
           src={timerImg}
         />
       </FlexWrapper>
+      </Container>
+      
     </StyledWorks>
   );
 };

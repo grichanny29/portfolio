@@ -190,6 +190,13 @@ const PhotoWrapper = styled.div`
   }
 `;
 
+// const Photo = styled.img`
+//   width:350px;
+//   height:430px;
+//   object-fit:cover;
+
+// `;
+
 const Photo = styled.img`
   max-width: 350px;
   max-height: 430px;
