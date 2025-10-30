@@ -114,21 +114,24 @@
 
 import styled from 'styled-components';
 import photo from '../../../assets/images/photoI.webp';
-import { Container } from '../../../components/Container';
+import { Container } from '../../../components/Container'
 import { theme } from '../../../styles/Theme';
+import { FlexWrapper } from '../../../components/FlexWrapper';
+import { font } from '../../../styles/Common';
+
 
 export const Mainn = () => {
   return (
     <StyledMainn>
       <Container>
-        <FlexWrapper>
+        <FlexWrapper align={'center'} justify={'space-around'} wrap={"wrap"}>
 
           <TextWrapper>
             <SmallText>Hi There</SmallText>
             <Name>
               I am <span>Grichannyi Aleksandr</span>
             </Name>
-            <MainTitle>IT-incubator, student</MainTitle>
+            <MainTitle>A Web Developer.</MainTitle>
           </TextWrapper>
 
           <PhotoWrapper>
@@ -146,47 +149,52 @@ const StyledMainn = styled.section`
   background-color: #e0ffff;
   display: flex;
   align-items: flex-start;
-  padding-top: 200px; 
-`;
-
-
-const FlexWrapper = styled.div`
-  display: flex;
-  justify-content: space-between; 
-  align-items: center; 
-  width: 100%;
-  gap: 20px;
+  padding-top: 250px; 
+  @media ${theme.media.mobile} {
+    padding-top: 120px; /* или 80px — подбери по вкусу */
+  }
 `;
 
 
 const MainTitle = styled.h1`
   font-weight: 400;
   font-size: 27px;
-  margin: 0;
+  ${font({weight:400,Fmax:27,Fmin:20})}
 `;
-const 
-TextWrapper = styled.div`
-  display: flex;
-  flex-direction: column; 
-  align-items: flex-start; 
-  gap: 10px;
-  text-align: left;
-`;
+
+ const TextWrapper = styled.div`
+   display: flex;
+   flex-direction: column;
+   gap: 10px;
+   width: fit-content;
+   max-width: 100%;
+   text-align: left; 
+
+   /* margin-left:30px; */
+ `;
 
 
 const PhotoWrapper = styled.div`
   position: relative;
   z-index:0;
+  margin-top:65px;
 
   &::before {
     content:"";
     width: 360px;
     height: 470px;
     border: 5px solid ${theme.colors.accent};
+
     position:absolute;
     top:-24px;
     left:24px;
     z-index: -1;
+    @media ${theme.media.mobile} {
+      width:314px;
+      height:414px;
+       top:-17px;
+       left:-17px;
+    }
   }
 `;
 
@@ -203,18 +211,26 @@ const Photo = styled.img`
   width: auto;
   height: auto;
   object-fit: cover;
+  margin-right:15px;
+
+  @media ${theme.media.mobile} {
+     max-width: 310px;
+     max-height:380px;
+  }
 `;
 
 
 const SmallText = styled.span`
   font-weight:400;
   font-size: 14px;
+   
 `;
 
 const Name = styled.h2`
-  font-family: 'Josefin Sans', sans-serif;
+${font({family:"'Josefin Sans', sans-serif",weight:700,Fmax:40,Fmin:36})}
+  /* font-family: 'Josefin Sans', sans-serif;
   font-weight: 700;
-  font-size: 40px;
+  font-size: 40px; */
   letter-spacing: 0.05em;
   margin:10px 0;
   position: relative;
@@ -224,7 +240,7 @@ const Name = styled.h2`
     position: relative;
     z-index: 0;
     display: inline-block;
-
+     /* white-space: nowrap; */
     &::before {
       content: '';
       display: inline-block;
@@ -239,5 +255,9 @@ const Name = styled.h2`
       bottom:0;
       z-index:-3;
     }
+  }
+
+  @media ${theme.media.mobile} {
+      margin:15px 0 22px;
   }
 `;

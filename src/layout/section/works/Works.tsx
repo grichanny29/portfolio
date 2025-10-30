@@ -16,7 +16,7 @@ export const Works = () => {
       <Container>
          <SectionTitle>My Works</SectionTitle>
       <TabMenu menuItems={worksitems} />
-      <FlexWrapper justify={'space-between'} align={'flex-start'}>
+      <FlexWrapper justify={'space-between'} align={'flex-start'} wrap={'wrap'}>
         <Work
           title={'Social Network'}
           text={
@@ -39,6 +39,7 @@ export const Works = () => {
 };
 
 const StyledWorks = styled.section`
-  min-height: 100vh;
-  background-color: #00ff00;
+   ${FlexWrapper} {
+    gap:30px;
+   }
 `;

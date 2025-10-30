@@ -29,11 +29,15 @@ export const HeaderMenu = (props: { menuItems: Array<string> }) => {
 
 const StyledHeadrMenu = styled.nav`
   ul {
-    display: flex;
-    gap: 30px;
+    display:flex;
+    gap:30px;
     justify-content:center;
   }
-`;
+
+  @media ${theme.media.tablet} {
+    display: none;
+  }
+`
 
 
 const Link = styled.a`
